@@ -1,0 +1,356 @@
+// Global Styles - AI Interview Platform
+@use '@angular/material' as mat;
+
+@include mat.core();
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+img, video, canvas, svg {
+  max-width: 100%;
+  height: auto;
+}
+
+button, input, select, textarea {
+  font: inherit;
+}
+
+@media (max-width: 768px) {
+  .page-container {
+    padding: 16px !important;
+  }
+
+  .page-header h1 {
+    font-size: 1.5rem !important;
+  }
+}
+
+// Define Light Theme Configuration
+$light-theme: mat.define-theme((
+  color: (
+    theme-type: light,
+    primary: mat.$azure-palette,
+    tertiary: mat.$cyan-palette,
+  ),
+  typography: (
+    brand-family: 'Inter',
+    plain-family: 'Inter',
+  )
+));
+
+// Define Dark Theme Configuration
+$dark-theme: mat.define-theme((
+  color: (
+    theme-type: dark,
+    primary: mat.$azure-palette,
+    tertiary: mat.$cyan-palette,
+  ),
+  typography: (
+    brand-family: 'Inter',
+    plain-family: 'Inter',
+  )
+));
+
+// Apply default Light Theme inside html selector
+html {
+  @include mat.all-component-themes($light-theme);
+}
+
+// Apply Dark Theme colors within dark theme class
+.dark-theme {
+  @include mat.all-component-colors($dark-theme);
+}
+
+// Custom font and body layout
+html, body {
+  height: 100%;
+  margin: 0;
+  font-family: 'Inter', 'Roboto', sans-serif;
+  background-color: #f5f7fa;
+  color: #1a202c;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+// Dark Mode Class overrides
+.dark-theme {
+  background-color: #0f172a;
+  color: #f1f5f9;
+
+  html, body {
+    background-color: #0f172a;
+    color: #f1f5f9;
+  }
+
+  .mat-mdc-card, .mat-expansion-panel {
+    background-color: #1e293b;
+    color: #f1f5f9;
+  }
+}
+
+// Global Variables
+:root {
+  --primary: #1e3c72;
+  --primary-light: #2a5298;
+  --accent: #00b4db;
+  --accent-light: #0083b0;
+  --success: #10b981;
+  --warning: #f59e0b;
+  --error: #ef4444;
+  --text-primary: #1a202c;
+  --text-secondary: #718096;
+  --border: #e2e8f0;
+  --bg-card: #ffffff;
+  --bg-page: #f7fafc;
+  --shadow: 0 4px 20px rgba(0,0,0,0.08);
+  --radius: 12px;
+  --radius-sm: 8px;
+}
+
+// Gradient Backgrounds
+.gradient-bg {
+  background: linear-gradient(135deg, var(--primary) 0%, var(--accent-light) 100%);
+}
+
+.gradient-card {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+// Typography
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Inter', sans-serif;
+  font-weight: 600;
+}
+
+// Card Styles
+.card {
+  background: white;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 24px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 30px rgba(0,0,0,0.12);
+  }
+}
+
+// Score Colors
+.score-excellent { color: #10b981; }
+.score-good { color: #3b82f6; }
+.score-average { color: #f59e0b; }
+.score-poor { color: #ef4444; }
+
+// Status Badges
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+
+  &.badge-success { background: #d1fae5; color: #065f46; }
+  &.badge-warning { background: #fef3c7; color: #92400e; }
+  &.badge-error { background: #fee2e2; color: #991b1b; }
+  &.badge-info { background: #dbeafe; color: #1e40af; }
+  &.badge-primary { background: #ede9fe; color: #5b21b6; }
+  &.badge-gray { background: #f3f4f6; color: #374151; }
+}
+
+// Button Styles
+.btn-gradient {
+  background: linear-gradient(135deg, var(--primary) 0%, var(--accent-light) 100%);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 10px 24px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+
+  &:hover {
+    opacity: 0.9;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 15px rgba(30, 60, 114, 0.4);
+  }
+}
+
+// Form Styles
+.form-field-full {
+  width: 100%;
+}
+
+// Animation
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.4s ease-out;
+}
+
+.animate-pulse {
+  animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+// Loading Skeleton
+.skeleton {
+  background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+  border-radius: 4px;
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+// Code Editor Styles
+.code-editor {
+  .monaco-editor {
+    font-family: 'Fira Code', monospace;
+    font-size: 14px;
+  }
+}
+
+// Scrollbar
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #c1c1c1;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #a8a8a8;
+}
+
+// Material Overrides
+.mat-mdc-card {
+  border-radius: var(--radius) !important;
+}
+
+.mat-mdc-raised-button {
+  border-radius: 8px !important;
+}
+
+// Dashboard Stat Cards
+.stat-card {
+  background: white;
+  border-radius: var(--radius);
+  padding: 24px;
+  box-shadow: var(--shadow);
+  border-left: 4px solid;
+  transition: all 0.3s ease;
+
+  &.stat-primary { border-color: var(--primary); }
+  &.stat-success { border-color: var(--success); }
+  &.stat-warning { border-color: var(--warning); }
+  &.stat-info { border-color: var(--accent); }
+
+  .stat-value {
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--text-primary);
+  }
+
+  .stat-label {
+    font-size: 14px;
+    color: var(--text-secondary);
+    margin-top: 4px;
+  }
+}
+
+// Interview Card
+.interview-card {
+  background: white;
+  border-radius: var(--radius);
+  padding: 20px;
+  box-shadow: var(--shadow);
+  border: 1px solid var(--border);
+  transition: all 0.2s ease;
+  cursor: pointer;
+
+  &:hover {
+    border-color: var(--primary-light);
+    box-shadow: 0 8px 25px rgba(30, 60, 114, 0.15);
+  }
+}
+
+// Score Ring
+.score-ring {
+  position: relative;
+  width: 100px;
+  height: 100px;
+
+  .score-value {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 20px;
+    font-weight: 700;
+  }
+}
+
+// Voice Recording Indicator
+.recording-indicator {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #ef4444;
+
+  .recording-dot {
+    width: 10px;
+    height: 10px;
+    background: #ef4444;
+    border-radius: 50%;
+    animation: pulse 1s infinite;
+  }
+}
+
+// Page Layout
+.page-container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+.page-header {
+  margin-bottom: 32px;
+
+  h1 {
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin: 0;
+  }
+
+  p {
+    color: var(--text-secondary);
+    margin: 8px 0 0;
+  }
+}
